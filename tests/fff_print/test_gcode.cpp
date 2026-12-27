@@ -40,6 +40,45 @@
 
 using namespace Slic3r;
 
+TEST_CASE("G5 Ultra upper screw heat does not suppress automatic nozzle heat", "[GCode][ORTO][Regression]")
+{
+    const std::string model = GENERATE(std::string("ORTO G5Ultra"), std::string("G5ULTRA"), std::string("Generic"));
+    const bool own_nozzle = GENERATE(false, true);
+    // Non-Klipper export invokes the existing automatic-temperature helper at startup.
+    // For ordinary Klipper startup the custom G-code remains authoritative.
+    const std::string start = std::string(";FGF_HEAT_START\n") +
+        (own_nozzle ? "M104 S205 T0\n" : "") +
+        "M104 T1 S180\nM109 S180 T1\n;FGF_HEAT_END\n";
+    auto config = Test::multifilament_config(1, {
+        {"gcode_flavor", "marlin"},
+        {"layer_height", "0.2"},
+        {"first_layer_height", "0.2"},
+        {"nozzle_temperature_initial_layer", "210"},
+        {"nozzle_temperature", "210"},
+        {"machine_end_gcode", ""}
+    });
+    config.set_key_value("printer_model", new ConfigOptionString(model));
+    config.set_key_value("machine_start_gcode", new ConfigOptionString(start));
+    const std::string gcode = Test::slice({Test::cube(5.)}, config);
+    const auto begin = gcode.find(";FGF_HEAT_START");
+    const auto end = gcode.find(";FGF_HEAT_END", begin);
+    REQUIRE(begin != std::string::npos);
+    REQUIRE(end != std::string::npos);
+    const auto custom = gcode.substr(begin, end - begin);
+    CHECK(custom.find("M104 T1 S180") != std::string::npos);
+    CHECK(custom.find("M109 S180 T1") != std::string::npos);
+
+    bool auto_nozzle_heat = false;
+    GCodeReader reader;
+    reader.parse_buffer(gcode.substr(0, begin), [&auto_nozzle_heat](GCodeReader &, const GCodeReader::GCodeLine &line) {
+        float temp = 0.f, tool = 0.f;
+        if ((line.cmd_is("M104") || line.cmd_is("M109")) && line.has_value('S', temp) && temp == 210.f &&
+            (!line.has_value('T', tool) || tool == 0.f))
+            auto_nozzle_heat = true;
+    });
+    CHECK(auto_nozzle_heat == (!own_nozzle && model != "Generic"));
+}
+
 TEST_CASE("Kobra 2 layer-change templates do not emit numeric commands", "[GCode][Kobra2][Regression]")
 {
     const char *template_key = GENERATE("before_layer_change_gcode", "layer_change_gcode");

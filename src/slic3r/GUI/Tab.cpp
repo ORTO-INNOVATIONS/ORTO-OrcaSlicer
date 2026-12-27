@@ -4878,12 +4878,12 @@ void TabFilament::build()
         };
 
         optgroup = page->new_optgroup(L("Print temperature"), L"param_extruder_temp");
+        optgroup->append_single_option_line("orto_g5_upper_temperature", "material_temperatures#nozzle");
         line = { L("Nozzle"), L("Nozzle temperature when printing") };
         line.label_path = "material_temperatures#nozzle";
         line.append_option(optgroup->get_option("nozzle_temperature_initial_layer", 0));
         line.append_option(optgroup->get_option("nozzle_temperature", 0));
         optgroup->append_line(line);
-        optgroup->append_single_option_line("orto_g5_upper_temperature", "material_temperatures#nozzle");
 
         optgroup = page->new_optgroup(L("Bed temperature"), L"param_bed_temp");
         line = { L("Cool Plate (SuperTack)"),

@@ -1357,6 +1357,14 @@ std::string PresetBundle::get_texture_for_printer_model(std::string model_name)
 //BBS: get stl model for printer model
 std::string PresetBundle::get_stl_model_for_printer_model(std::string model_name)
 {
+    // ORTO: display the supplied G5 Ultra bed for the existing user profile.
+    // The printable_area from the profile remains the only slicing boundary.
+    if (model_name == "ORTO G5Ultra" || model_name == "G5ULTRA") {
+        const auto path = boost::filesystem::path(Slic3r::resources_dir()) / "profiles" / "ORTO_G5Ultra" / "g5ultra_bed.stl";
+        if (boost::filesystem::exists(path))
+            return path.string();
+    }
+
     std::string stl_name, vendor_name, out;
 
     for (auto vendor_profile: this->vendors)

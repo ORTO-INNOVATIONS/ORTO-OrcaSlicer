@@ -5597,7 +5597,25 @@ void GCode::_print_first_layer_extruder_temperatures(GCodeOutputStream &file, Pr
     // Is the bed temperature set by the provided custom G-code?
     int  temp_by_gcode = -1;
     bool include_g10   = print.config().gcode_flavor == gcfRepRapFirmware;
-    if (custom_gcode_sets_temperature(gcode, 104, 109, include_g10, temp_by_gcode)) {
+
+    // G5 Ultra has one printing nozzle (T0); T1 is a thermal zone of its screw.
+    // Exclude T1 only from the temperature-detection input, never from emitted G-code.
+    // Do not change the existing Klipper startup policy or other printer models.
+    const std::string &printer_model = print.config().printer_model.value;
+    std::string nozzle_gcode;
+    const std::string *temperature_gcode = &gcode;
+    if (printer_model == "ORTO G5Ultra" || printer_model == "G5ULTRA") {
+        GCodeReader reader;
+        reader.parse_buffer(gcode, [&nozzle_gcode](GCodeReader &, const GCodeReader::GCodeLine &line) {
+            float tool = 0.f;
+            if ((line.cmd_is("M104") || line.cmd_is("M109")) && line.has_value('T', tool) && tool == 1.f)
+                return;
+            nozzle_gcode += line.raw();
+            nozzle_gcode += '\n';
+        });
+        temperature_gcode = &nozzle_gcode;
+    }
+    if (custom_gcode_sets_temperature(*temperature_gcode, 104, 109, include_g10, temp_by_gcode)) {
         // Set the extruder temperature at m_writer, but throw away the generated G-code as it will be written with the custom G-code.
         int temp = print.config().nozzle_temperature_initial_layer.get_at(get_filament_config_index((int)first_printing_extruder_id));
         if (temp_by_gcode >= 0 && temp_by_gcode < 1000)

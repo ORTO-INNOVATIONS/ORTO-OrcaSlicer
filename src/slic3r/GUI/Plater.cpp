@@ -6969,6 +6969,18 @@ void Sidebar::update_printer_thumbnail()
 {
     auto& preset_bundle = wxGetApp().preset_bundle;
     Preset & selected_preset = preset_bundle->printers.get_edited_preset();
+    // ORTO G5 Ultra is a user preset, so it has no system vendor model id.
+    // Resolve its cover before the generic cache (unknown models share an empty id).
+    const auto selected_model = selected_preset.config.opt_string("printer_model");
+    if (selected_model == "ORTO G5Ultra" || selected_model == "G5ULTRA") {
+        const auto cover = boost::filesystem::path(resources_dir()) / "profiles" / "ORTO_G5Ultra" / "G5ULTRA_thumbnail.png";
+        if (boost::filesystem::exists(cover)) {
+            try {
+                p->image_printer->SetBitmap(create_scaled_bitmap(cover.string(), this, PRINTER_THUMBNAIL_SIZE.GetHeight()));
+                return;
+            } catch (...) {} // Preserve the existing generic thumbnail fallback.
+        }
+    }
     std::string printer_type    = selected_preset.get_current_printer_type(preset_bundle);
     if (printer_thumbnails.find(printer_type) != printer_thumbnails.end()) // Use known cache first
         p->image_printer->SetBitmap(create_scaled_bitmap(printer_thumbnails[printer_type], this, PRINTER_THUMBNAIL_SIZE.GetHeight()));
