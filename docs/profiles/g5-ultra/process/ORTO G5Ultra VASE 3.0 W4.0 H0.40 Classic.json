@@ -1,0 +1,205 @@
+{
+  "bottom_surface_pattern": "rectilinear",
+  "bridge_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "bridge_no_support": "1",
+  "bridge_speed": [
+    "5",
+    "5",
+    "5"
+  ],
+  "brim_object_gap": "0",
+  "brim_type": "outer_only",
+  "brim_width": "10",
+  "compatible_printers": [
+    "ORTO G5Ultra (3.0 mm nozzle)"
+  ],
+  "default_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "enable_overhang_speed": [
+    "1"
+  ],
+  "enable_prime_tower": "0",
+  "exclude_object": "0",
+  "extra_perimeters_on_overhangs": "1",
+  "filename_format": "{input_filename_base}.gcode",
+  "from": "User",
+  "gap_fill_target": "everywhere",
+  "gap_infill_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "gcode_label_objects": "0",
+  "infill_anchor": "600%",
+  "infill_anchor_max": "50",
+  "inherits": "0.20mm Standard @MyKlipper",
+  "initial_layer_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "initial_layer_infill_speed": [
+    "30",
+    "30",
+    "30"
+  ],
+  "initial_layer_line_width": "4",
+  "initial_layer_print_height": "0.4",
+  "initial_layer_speed": [
+    "30",
+    "30",
+    "30"
+  ],
+  "inner_wall_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "inner_wall_line_width": "4",
+  "inner_wall_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "internal_bridge_speed": [
+    "5",
+    "5",
+    "5"
+  ],
+  "internal_solid_infill_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "internal_solid_infill_line_width": "4",
+  "internal_solid_infill_pattern": "rectilinear",
+  "internal_solid_infill_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "layer_height": "0.4",
+  "line_width": "4",
+  "min_skirt_length": "0",
+  "minimum_sparse_infill_area": "70",
+  "name": "ORTO G5Ultra VASE 3.0 W4.0 H0.40 Classic",
+  "outer_wall_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "outer_wall_line_width": "4",
+  "outer_wall_speed": [
+    "80",
+    "40",
+    "40"
+  ],
+  "overhang_1_4_speed": [
+    "38",
+    "38",
+    "38"
+  ],
+  "overhang_2_4_speed": [
+    "30",
+    "30",
+    "30"
+  ],
+  "overhang_3_4_speed": [
+    "23",
+    "23",
+    "23"
+  ],
+  "overhang_4_4_speed": [
+    "23",
+    "23",
+    "23"
+  ],
+  "print_extruder_id": [
+    "1",
+    "1",
+    "1"
+  ],
+  "print_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive Extra High Flow"
+  ],
+  "print_settings_id": "ORTO G5Ultra VASE 3.0 W4.0 H0.40 Classic",
+  "reduce_crossing_wall": "1",
+  "reduce_infill_retraction": "0",
+  "resolution": "0.0125",
+  "seam_gap": "0%",
+  "seam_position": "back",
+  "skirt_distance": "6",
+  "skirt_height": "1",
+  "skirt_loops": "1",
+  "skirt_speed": "30",
+  "slowdown_for_curled_perimeters": [
+    "0",
+    "0",
+    "0"
+  ],
+  "small_perimeter_speed": [
+    "23",
+    "23",
+    "23"
+  ],
+  "sparse_infill_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "sparse_infill_density": "0%",
+  "sparse_infill_line_width": "4",
+  "sparse_infill_pattern": "rectilinear",
+  "sparse_infill_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "spiral_mode": "1",
+  "support_line_width": "3",
+  "support_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "thick_bridges": "1",
+  "top_shell_layers": "0",
+  "top_shell_thickness": "0",
+  "top_solid_infill_flow_ratio": [
+    "0.7"
+  ],
+  "top_surface_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "top_surface_line_width": "4",
+  "top_surface_pattern": "rectilinear",
+  "top_surface_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "travel_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "travel_speed": [
+    "130",
+    "130",
+    "130"
+  ],
+  "version": "2.5.2.0",
+  "wall_generator": "classic",
+  "wall_loops": "1"
+}
