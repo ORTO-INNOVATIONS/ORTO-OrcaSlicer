@@ -4883,6 +4883,7 @@ void TabFilament::build()
         line.append_option(optgroup->get_option("nozzle_temperature_initial_layer", 0));
         line.append_option(optgroup->get_option("nozzle_temperature", 0));
         optgroup->append_line(line);
+        optgroup->append_single_option_line("orto_g5_upper_temperature", "material_temperatures#nozzle");
 
         optgroup = page->new_optgroup(L("Bed temperature"), L"param_bed_temp");
         line = { L("Cool Plate (SuperTack)"),
@@ -5291,6 +5292,11 @@ void TabFilament::toggle_options()
         toggle_line("adaptive_pressure_advance_overhangs", has_adaptive_pa && pa, 0, adaptive_pressure_advance_reason);
         toggle_line("adaptive_pressure_advance_model", has_adaptive_pa && pa, 0, adaptive_pressure_advance_reason);
         toggle_line("adaptive_pressure_advance_bridges", has_adaptive_pa && pa, 0, adaptive_pressure_advance_reason);
+
+        const auto& printer_model = printer_cfg.opt_string("printer_model");
+        const bool is_orto_g5 = printer_model == "ORTO G5Ultra" || printer_model == "G5ULTRA";
+        toggle_line("orto_g5_upper_temperature", is_orto_g5, -1,
+            _L("The upper screw heater is specific to the G5 Ultra printer."));
 
         bool is_pellet_printer = printer_cfg.opt_bool("pellet_modded_printer");
         toggle_line("pellet_flow_coefficient", is_pellet_printer, -1, _L("Enable the pellet printer option in the printer profile to use this setting."));

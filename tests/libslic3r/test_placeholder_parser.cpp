@@ -10,6 +10,8 @@
 #include <catch2/matchers/catch_matchers_string.hpp>
 #include "libslic3r/PlaceholderParser.hpp"
 #include "libslic3r/PrintConfig.hpp"
+#include "libslic3r/Preset.hpp"
+#include <algorithm>
 
 using namespace Slic3r;
 
@@ -479,4 +481,31 @@ SCENARIO("Placeholder parser unindexed vector access with filament_map", "[Place
         CHECK(idex_parser.process("{nozzle_diameter}", 0) == "0.4");
         CHECK(idex_parser.process("{nozzle_diameter}", 1) == "0.6");
     }
+}
+
+TEST_CASE("ORTO G5 Ultra upper screw temperature belongs to material and expands independently", "[PlaceholderParser][Regression]")
+{
+    auto config = DynamicPrintConfig::full_print_config();
+    const auto* defaults = config.option<ConfigOptionInts>("orto_g5_upper_temperature");
+    REQUIRE(defaults != nullptr);
+    REQUIRE(defaults->values == std::vector<int>{180});
+
+    const auto& keys = Preset::filament_options();
+    REQUIRE(std::find(keys.begin(), keys.end(), "orto_g5_upper_temperature") != keys.end());
+
+    config.set_deserialize_strict({
+        {"nozzle_temperature_initial_layer", "210,250"},
+        {"orto_g5_upper_temperature", "180,205"}
+    });
+    PlaceholderParser parser;
+    parser.apply_config(config);
+    const std::string start = "M104 S{nozzle_temperature_initial_layer[initial_filament_id]}\n"
+                              "M104 T1 S{orto_g5_upper_temperature[initial_filament_id]}";
+    parser.set("initial_filament_id", 0);
+    CHECK(parser.process(start) == "M104 S210\nM104 T1 S180");
+    parser.set("initial_filament_id", 1);
+    CHECK(parser.process(start) == "M104 S250\nM104 T1 S205");
+
+    // A user printer with no explicit T1 reference never obtains a new heating command.
+    CHECK(parser.process("M104 S{nozzle_temperature_initial_layer[initial_filament_id]}") == "M104 S250");
 }

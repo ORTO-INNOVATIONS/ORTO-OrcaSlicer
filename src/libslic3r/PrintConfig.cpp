@@ -4122,6 +4122,17 @@ void PrintConfigDef::init_fff_params()
     def->max = max_temp;
     def->set_default_value(new ConfigOptionInts { 200 });
 
+    // ORTO G5 Ultra: the upper screw heater is a separate thermal zone, not an extrusion tool.
+    // Store one target per material, independently of nozzle variant and layer.
+    def = this->add("orto_g5_upper_temperature", coInts);
+    def->label = L("Upper screw zone (T1)");
+    def->full_label = L("G5 Ultra upper screw zone temperature (T1)");
+    def->tooltip = L("Target temperature of the upper screw heater on ORTO G5 Ultra. Used by the printer start G-code with {orto_g5_upper_temperature[initial_filament_id]}. Set it for the selected material; 0 switches this heater off.");
+    def->sidetext = L(u8"\u2103");
+    def->min = 0;
+    def->max = 350;
+    def->set_default_value(new ConfigOptionInts { 180 });
+
     def = this->add("full_fan_speed_layer", coInts);
     def->label = L("Full fan speed at layer");
     def->tooltip = L("Fan speed will be ramped up linearly from zero at layer \"close_fan_the_first_x_layers\" "
@@ -13537,6 +13548,7 @@ TemperaturesConfigDef::TemperaturesConfigDef()
     new_def("bed_temperature", coInts, L("Bed temperature"), L("Vector of bed temperatures for each extruder/filament."))
     new_def("bed_temperature_initial_layer", coInts, L("First layer bed temperature"), L("Vector of first layer bed temperatures for each extruder/filament. Provides the same value as first_layer_bed_temperature."))
     new_def("bed_temperature_initial_layer_single", coInt, L("First layer bed temperature (initial extruder)"), L("First layer bed temperature for the initial extruder. Same as bed_temperature_initial_layer[initial_extruder]"))
+    new_def("orto_g5_upper_temperature", coInts, L("G5 Ultra upper screw zone temperature (T1)"), L("Upper screw heater target indexed by material, in degrees Celsius."))
     new_def("chamber_temperature", coInts, L("Chamber temperature"), L("Vector of chamber temperatures for each extruder/filament."))
     new_def("chamber_minimal_temperature", coInts, L("Chamber minimal temperature"), L("Vector of minimal chamber temperatures for each extruder/filament."))
     new_def("overall_chamber_temperature", coInt, L("Overall chamber temperature"), L("Overall chamber temperature. This value is the maximum chamber temperature of any extruder/filament used."))
