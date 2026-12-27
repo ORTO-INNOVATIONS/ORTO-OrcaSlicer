@@ -5406,8 +5406,18 @@ void GCodeProcessor::process_G1(const std::array<std::optional<double>, 4>& axes
         if (m_width == 0.0f)
             m_width = DEFAULT_TOOLPATH_WIDTH;
 
-        // clamp width to avoid artifacts which may arise from wrong values of m_height
-        m_width = std::min(m_width, std::max(2.0f, 4.0f * m_height));
+        // Keep the historical guard for inferred widths (a wrong height may create artifacts).
+        // An explicitly tagged wide bead is valid if the active nozzle supports that width.
+        const float legacy_width_limit = std::max(2.0f, 4.0f * m_height);
+        if (m_width > legacy_width_limit) {
+            const size_t extruder_id = static_cast<size_t>(get_extruder_id());
+            const bool valid_tagged_width = m_forced_width > 0.0f && std::isfinite(m_forced_width) &&
+                extruder_id < m_nozzle_diameter.size() &&
+                std::isfinite(m_nozzle_diameter[extruder_id]) && m_nozzle_diameter[extruder_id] > 0.0 &&
+                m_forced_width <= MAX_LINE_WIDTH_MULTIPLIER * m_nozzle_diameter[extruder_id];
+            if (!valid_tagged_width)
+                m_width = legacy_width_limit;
+        }
     }
     else if (type == EMoveType::Unretract && m_flushing) {
         int extruder_id = get_extruder_id();
