@@ -1,5 +1,5 @@
 {
-  "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\nG92 E0\n;{layer_z}\n",
+  "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n{if !spiral_mode || layer_num == 0 || layer_num < bottom_shell_layers}G92 E0{endif}\n;{layer_z}\n",
   "change_filament_gcode": "PAUSE",
   "default_filament_profile": [
     "ORTO ABS G5Ultra"
