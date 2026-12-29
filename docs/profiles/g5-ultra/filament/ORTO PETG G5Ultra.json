@@ -28,10 +28,10 @@
     "20"
   ],
   "fan_max_speed": [
-    "60"
+    "10"
   ],
   "fan_min_speed": [
-    "60"
+    "10"
   ],
   "filament_cost": [
     "30"
@@ -54,25 +54,25 @@
     "Bowden Extra High Flow"
   ],
   "filament_flow_ratio": [
-    "0.95"
+    "1.1875"
   ],
   "filament_long_retractions_when_cut": [
     "nil"
   ],
   "filament_max_volumetric_speed": [
-    "36"
+    "34.375"
   ],
   "filament_minimal_purge_on_wipe_tower": [
     "15"
   ],
   "filament_notes": [
-    "Initial test, based on PIOCREAT PETG @2.0 nozzle G5ULTRA. 250/240/80 C, 95% flow, 60% fan; trial cap 36 mm3/s; no cooling first three layers for adhesion. Screw retract 2 mm / return extra 0. Dry and purge previous ABS before use. Not validated for patient use."
+    "Bench-calibrated 2026-12-29, transparent PETG, 3 mm nozzle: T0/T1/bed 240/240/80 C; flow 1.1875, Q 34.375 mm3/s, fan 10% after first 3 layers, R4 +0.2 mm, 60/40 mm/s, wipe 1 mm, layer-change retract enabled. Dry and purge previous material. Cylinder tests passed by operator; not clinical strength validation."
   ],
   "filament_retract_before_wipe": [
     "70%"
   ],
   "filament_retract_restart_extra": [
-    "0"
+    "0.2"
   ],
   "filament_retract_when_changing_layer": [
     "1"
@@ -81,7 +81,7 @@
     "nil"
   ],
   "filament_retraction_length": [
-    "2"
+    "4"
   ],
   "filament_retraction_minimum_travel": [
     "2"
@@ -122,14 +122,14 @@
   ],
   "inherits": "Generic PETG @System",
   "internal_bridge_fan_speed": [
-    "100"
+    "10"
   ],
   "name": "ORTO PETG G5Ultra",
   "nozzle_temperature": [
-    "250"
+    "240"
   ],
   "nozzle_temperature_initial_layer": [
-    "250"
+    "240"
   ],
   "nozzle_temperature_range_high": [
     "260"
@@ -138,7 +138,7 @@
     "230"
   ],
   "overhang_fan_speed": [
-    "100"
+    "10"
   ],
   "pellet_flow_coefficient": [
     "0.415751"
