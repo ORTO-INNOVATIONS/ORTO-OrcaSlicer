@@ -28,10 +28,10 @@
     "20"
   ],
   "fan_max_speed": [
-    "100"
+    "50"
   ],
   "fan_min_speed": [
-    "100"
+    "50"
   ],
   "filament_cost": [
     "30"
@@ -60,13 +60,13 @@
     "nil"
   ],
   "filament_max_volumetric_speed": [
-    "64"
+    "36"
   ],
   "filament_minimal_purge_on_wipe_tower": [
     "15"
   ],
   "filament_notes": [
-    "ABS profile from native PioCreat. Upper heater 180 C is set in printer start G-code. Do not select for PETG."
+    "PIOCreat modified ABS, bench calibration 2026-12-29. T0/T1/bed 210/180/70 C; nominal flow cap 36 mm3/s, standard fan 50% from fourth layer. Bridge/overhang fan overrides unchanged. Not PETG."
   ],
   "filament_retract_before_wipe": [
     "nil"
@@ -147,7 +147,7 @@
     "0.04"
   ],
   "reduce_fan_stop_start_freq": [
-    "0"
+    "1"
   ],
   "slow_down_for_layer_cooling": [
     "0"
@@ -168,10 +168,14 @@
     "70"
   ],
   "version": "2.5.2.0",
-  "orto_g5_upper_temperature": [
-    "180"
+  "filament_diameter": [
+    "1.75"
   ],
   "close_fan_the_first_x_layers": [
     "3"
-  ]
+  ],
+  "orto_g5_upper_temperature": [
+    "180"
+  ],
+  "type": "filament"
 }

@@ -4,7 +4,7 @@
   "default_filament_profile": [
     "ORTO ABS G5Ultra"
   ],
-  "default_print_profile": "ORTO G5Ultra NOT VASE 3.0 W3.0 H0.40 Arachne",
+  "default_print_profile": "ORTO G5Ultra NOT VASE 3.0 W3.0 H0.50 Arachne",
   "deretraction_speed": [
     "35",
     "35",
@@ -18,7 +18,7 @@
   "from": "User",
   "inherits": "MyKlipper 0.4 nozzle",
   "layer_change_gcode": ";AFTER_LAYER_CHANGE\n;{layer_z}",
-  "machine_end_gcode": "{if max_layer_z < printable_height}G1 Z{min(max_layer_z+10, printable_height)} F600 ; Move print head up{endif}\nG1 X5 Y425 F7800 ; present print\n{if max_layer_z < printable_height-20}G1 Z{min(max_layer_z+70, printable_height-10)} F600 ; Move print head further up{endif}\n{if max_layer_z < printable_height*0.6-70}G1 Z{printable_height*0.6} F600 ; Move print head further up{endif}\nM140 S0 ; turn off heatbed\nM104 T1 S0 ; turn off upper heater\nM104 S0 ; turn off nozzle\nM107 ; turn off fan\nM84 X Y E ; disable motors",
+  "machine_end_gcode": "{if max_layer_z < printable_height}G1 Z{min(max_layer_z+10, printable_height)} F600 ; Move print head up{endif}\nG1 X5 Y425 F7800 ; present print\nM140 S0 ; turn off heatbed\nM104 T1 S0 ; turn off upper heater\nM104 S0 ; turn off nozzle\nM107 ; turn off fan\nM84 X Y E ; disable motors\n",
   "machine_max_acceleration_e": [
     "500",
     "500",
@@ -139,7 +139,7 @@
     "10",
     "10"
   ],
-  "machine_start_gcode": "G90 ; use absolute coordinates\nM83 ; extruder relative mode\nM104 S{nozzle_temperature_initial_layer[0]} ; set final nozzle temp\nM104 T1 S{orto_g5_upper_temperature[initial_filament_id]} ; upper screw zone\nM140 S{bed_temperature_initial_layer_single} ; set final bed temp\nM190 S{bed_temperature_initial_layer_single} ; wait for bed temp to stabilize\nM109 S{nozzle_temperature_initial_layer[0]} ; wait for nozzle temp to stabilize\nG4 S30 ; screw warmup\nG28 ; home all axis\nG1 Z50 F240\nG1 X160 Y8 F3000 ; front-edge prime start\nG1 Z0.80 F240 ; raised nozzle\nG92 E0\nG1 X190 Y8 E38.199 F600 ; build screw pressure\nG1 X340 Y8 E190.996 F1200 ; stable prime flow\nG1 Z2.00 F240 ; lift off the purge line\nG1 X345 Y12 F3000 ; clear the purge line\nG92 E0",
+  "machine_start_gcode": "G90 ; use absolute coordinates\nM83 ; extruder relative mode\nM104 S{nozzle_temperature_initial_layer[0]} ; set final nozzle temp\nM104 T1 S{orto_g5_upper_temperature[initial_filament_id]} ; upper screw zone\nM140 S{bed_temperature_initial_layer_single} ; set final bed temp\nM190 S{bed_temperature_initial_layer_single} ; wait for bed temp to stabilize\nM109 S{nozzle_temperature_initial_layer[0]} ; wait for nozzle temp to stabilize\nG4 P30000 ; screw warmup (30 s)\nG28 ; home all axis\nG1 Z50 F240\nG1 X160 Y8 F3000 ; front-edge prime start\nG1 Z0.80 F240 ; raised nozzle\nG92 E0\nG1 X190 Y8 E38.199 F600 ; build screw pressure\nG1 X340 Y8 E190.996 F1200 ; stable prime flow\nG1 Z2.00 F240 ; lift off the purge line\nG1 X345 Y12 F3000 ; clear the purge line\nG92 E0",
   "max_layer_height": [
     "0.8"
   ],
@@ -165,7 +165,7 @@
     "Direct Drive Extra High Flow"
   ],
   "printer_model": "ORTO G5Ultra",
-  "printer_notes": "ORTO G5 Ultra / 3 mm screw extruder. ABS only: upper heater 180 C in start G-code. E remains virtual 1.75 mm. Do not select Pellet Modded Printer until separately calibrated.",
+  "printer_notes": "ORTO G5 Ultra / 3 mm screw extruder. Virtual E 1.75 mm. Upper heater temperature from material; 30 s warmup, +10 mm final lift. ABS bench-calibrated retraction 5 mm and restart +0.6 mm; recalibrate for other materials.",
   "printer_settings_id": "ORTO G5Ultra (3.0 mm nozzle)",
   "printer_structure": "i3",
   "printer_variant": "3.0",
@@ -185,9 +185,9 @@
     "0"
   ],
   "retraction_length": [
-    "15",
-    "15",
-    "15"
+    "5",
+    "5",
+    "5"
   ],
   "retraction_minimum_travel": [
     "2",
@@ -211,5 +211,27 @@
     "Normal Lift",
     "Normal Lift",
     "Normal Lift"
-  ]
+  ],
+  "retract_restart_extra": [
+    "0.6",
+    "0.6",
+    "0.6"
+  ],
+  "wipe": [
+    "1",
+    "1",
+    "1"
+  ],
+  "wipe_distance": [
+    "1"
+  ],
+  "retract_before_wipe": [
+    "70%",
+    "70%",
+    "70%"
+  ],
+  "retract_after_wipe": [
+    "0%"
+  ],
+  "type": "machine"
 }
