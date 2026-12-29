@@ -1,0 +1,187 @@
+{
+  "activate_air_filtration": [
+    "0"
+  ],
+  "compatible_printers_condition": "printer_model==\"ORTO G5Ultra\"",
+  "complete_print_exhaust_fan_speed": [
+    "0"
+  ],
+  "cool_plate_temp": [
+    "80"
+  ],
+  "cool_plate_temp_initial_layer": [
+    "80"
+  ],
+  "during_print_exhaust_fan_speed": [
+    "0"
+  ],
+  "enable_pressure_advance": [
+    "0"
+  ],
+  "eng_plate_temp": [
+    "80"
+  ],
+  "eng_plate_temp_initial_layer": [
+    "80"
+  ],
+  "fan_cooling_layer_time": [
+    "20"
+  ],
+  "fan_max_speed": [
+    "30"
+  ],
+  "fan_min_speed": [
+    "30"
+  ],
+  "filament_cost": [
+    "30"
+  ],
+  "filament_density": [
+    "1.2"
+  ],
+  "filament_deretraction_speed": [
+    "40"
+  ],
+  "filament_end_gcode": [
+    "; Filament end gcode"
+  ],
+  "filament_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive Extra High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden Extra High Flow"
+  ],
+  "filament_flow_ratio": [
+    "1.1875"
+  ],
+  "filament_long_retractions_when_cut": [
+    "nil"
+  ],
+  "filament_max_volumetric_speed": [
+    "34.375"
+  ],
+  "filament_minimal_purge_on_wipe_tower": [
+    "15"
+  ],
+  "filament_notes": [
+    "PETG vase mode, 2026-12-29: 30% part cooling from layer 4, T0/T1/bed 240/240/80 C, flow 1.1875, Q34.375 mm3/s. Same calibrated material settings except cooling. Open socket shell: bottom layers/thickness 0. Z45 shell bench test completed by operator, wall 4.2 mm and equal heights; interlayer strength must still be checked. Not clinical validation."
+  ],
+  "filament_retract_before_wipe": [
+    "70%"
+  ],
+  "filament_retract_restart_extra": [
+    "0.2"
+  ],
+  "filament_retract_when_changing_layer": [
+    "1"
+  ],
+  "filament_retraction_distances_when_cut": [
+    "nil"
+  ],
+  "filament_retraction_length": [
+    "4"
+  ],
+  "filament_retraction_minimum_travel": [
+    "2"
+  ],
+  "filament_retraction_speed": [
+    "60"
+  ],
+  "filament_settings_id": [
+    "ORTO PETG G5Ultra VASE 30%"
+  ],
+  "filament_start_gcode": [
+    "; Filament gcode"
+  ],
+  "filament_vendor": [
+    "Generic"
+  ],
+  "filament_wipe": [
+    "1"
+  ],
+  "filament_wipe_distance": [
+    "1"
+  ],
+  "filament_z_hop": [
+    "0.2"
+  ],
+  "filament_z_hop_types": [
+    "nil"
+  ],
+  "from": "User",
+  "full_fan_speed_layer": [
+    "4"
+  ],
+  "hot_plate_temp": [
+    "80"
+  ],
+  "hot_plate_temp_initial_layer": [
+    "80"
+  ],
+  "inherits": "Generic PETG @System",
+  "internal_bridge_fan_speed": [
+    "30"
+  ],
+  "name": "ORTO PETG G5Ultra VASE 30%",
+  "nozzle_temperature": [
+    "240"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "240"
+  ],
+  "nozzle_temperature_range_high": [
+    "260"
+  ],
+  "nozzle_temperature_range_low": [
+    "230"
+  ],
+  "overhang_fan_speed": [
+    "30"
+  ],
+  "pellet_flow_coefficient": [
+    "0.415751"
+  ],
+  "pressure_advance": [
+    "0.04"
+  ],
+  "reduce_fan_stop_start_freq": [
+    "1"
+  ],
+  "slow_down_for_layer_cooling": [
+    "0"
+  ],
+  "slow_down_layer_time": [
+    "5"
+  ],
+  "supertack_plate_temp": [
+    "80"
+  ],
+  "supertack_plate_temp_initial_layer": [
+    "80"
+  ],
+  "textured_plate_temp": [
+    "80"
+  ],
+  "textured_plate_temp_initial_layer": [
+    "80"
+  ],
+  "version": "2.5.2.0",
+  "filament_diameter": [
+    "1.75"
+  ],
+  "close_fan_the_first_x_layers": [
+    "3"
+  ],
+  "orto_g5_upper_temperature": [
+    "240"
+  ],
+  "type": "filament",
+  "filament_type": [
+    "PETG"
+  ],
+  "filament_colour": [
+    "#DCE8EB"
+  ]
+}
