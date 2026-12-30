@@ -1,0 +1,231 @@
+{
+  "bottom_shell_layers": "5",
+  "bottom_surface_pattern": "rectilinear",
+  "bridge_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "bridge_no_support": "1",
+  "bridge_speed": [
+    "5",
+    "5",
+    "5"
+  ],
+  "brim_object_gap": "0",
+  "brim_type": "outer_only",
+  "brim_width": "10",
+  "compatible_printers": [
+    "ORTO G5Ultra (3.0 mm nozzle)"
+  ],
+  "default_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "detect_thin_wall": "1",
+  "enable_overhang_speed": [
+    "1"
+  ],
+  "enable_prime_tower": "0",
+  "exclude_object": "0",
+  "extra_perimeters_on_overhangs": "1",
+  "filename_format": "{input_filename_base}.gcode",
+  "from": "User",
+  "gap_fill_target": "everywhere",
+  "gap_infill_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "gcode_label_objects": "0",
+  "infill_anchor": "600%",
+  "infill_anchor_max": "50",
+  "inherits": "0.20mm Standard @MyKlipper",
+  "initial_layer_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "initial_layer_infill_speed": [
+    "30",
+    "30",
+    "30"
+  ],
+  "initial_layer_line_width": "3",
+  "initial_layer_print_height": "0.5",
+  "initial_layer_speed": [
+    "30",
+    "30",
+    "30"
+  ],
+  "inner_wall_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "inner_wall_line_width": "3",
+  "inner_wall_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "internal_bridge_speed": [
+    "5",
+    "5",
+    "5"
+  ],
+  "internal_solid_infill_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "internal_solid_infill_line_width": "3",
+  "internal_solid_infill_pattern": "rectilinear",
+  "internal_solid_infill_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "layer_height": "0.6",
+  "line_width": "3",
+  "min_skirt_length": "0",
+  "minimum_sparse_infill_area": "70",
+  "name": "ORTO G5Ultra NOT VASE 3.0 W3.0 H0.60 FIRST80 BRIM80 ALLFILL82 GAP3 TEST",
+  "outer_wall_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "outer_wall_line_width": "3",
+  "outer_wall_speed": [
+    "40",
+    "40",
+    "40"
+  ],
+  "overhang_1_4_speed": [
+    "38",
+    "38",
+    "38"
+  ],
+  "overhang_2_4_speed": [
+    "30",
+    "30",
+    "30"
+  ],
+  "overhang_3_4_speed": [
+    "23",
+    "23",
+    "23"
+  ],
+  "overhang_4_4_speed": [
+    "23",
+    "23",
+    "23"
+  ],
+  "print_extruder_id": [
+    "1",
+    "1",
+    "1"
+  ],
+  "print_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive Extra High Flow"
+  ],
+  "print_settings_id": "ORTO G5Ultra NOT VASE 3.0 W3.0 H0.60 FIRST80 BRIM80 ALLFILL82 GAP3 TEST",
+  "reduce_crossing_wall": "1",
+  "reduce_infill_retraction": "0",
+  "resolution": "0.0125",
+  "seam_gap": "20%",
+  "seam_position": "back",
+  "skirt_distance": "6",
+  "skirt_height": "1",
+  "skirt_loops": "1",
+  "skirt_speed": "30",
+  "slowdown_for_curled_perimeters": [
+    "0",
+    "0",
+    "0"
+  ],
+  "small_perimeter_speed": [
+    "23",
+    "23",
+    "23"
+  ],
+  "sparse_infill_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "sparse_infill_density": "100%",
+  "sparse_infill_line_width": "3",
+  "sparse_infill_pattern": "rectilinear",
+  "sparse_infill_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "support_line_width": "3",
+  "support_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "thick_bridges": "0",
+  "top_shell_layers": "5",
+  "top_shell_thickness": "0",
+  "top_solid_infill_flow_ratio": [
+    "0.67"
+  ],
+  "top_surface_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "top_surface_line_width": "3",
+  "top_surface_pattern": "rectilinear",
+  "top_surface_speed": [
+    "80",
+    "80",
+    "80"
+  ],
+  "travel_acceleration": [
+    "0",
+    "0",
+    "0"
+  ],
+  "travel_speed": [
+    "130",
+    "130",
+    "130"
+  ],
+  "version": "2.5.2.0",
+  "wall_generator": "arachne",
+  "spiral_mode": "0",
+  "seam_slope_type": "all",
+  "seam_slope_min_length": "10",
+  "seam_slope_start_height": "20%",
+  "seam_slope_steps": "10",
+  "seam_slope_inner_walls": "1",
+  "seam_slope_conditional": "0",
+  "seam_slope_entire_loop": "0",
+  "scarf_joint_flow_ratio": "1",
+  "scarf_joint_speed": "100%",
+  "wall_sequence": "inner wall/outer wall",
+  "retract_after_outer_wall": "1",
+  "wipe_on_loops": "0",
+  "wipe_inward": "0",
+  "wipe_before_external_loop": "0",
+  "role_based_wipe_speed": "1",
+  "staggered_inner_seams": "0",
+  "type": "process",
+  "first_layer_flow_ratio": "0.8",
+  "set_other_flow_ratios": "1",
+  "brim_flow_ratio": "0.8",
+  "internal_solid_infill_flow_ratio": "0.82",
+  "bottom_solid_infill_flow_ratio": "0.87125",
+  "sparse_infill_flow_ratio": "0.97",
+  "gap_fill_flow_ratio": "0.97",
+  "filter_out_gap_fill": "3"
+}
